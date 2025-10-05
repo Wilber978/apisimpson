@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingesta de Datos - API de Los Simpson</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fbeec1;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #333;
+    }
+    .card {
+      background-color: #fff8dc;
+      border-radius: 10px;
+      display: inline-block;
+      padding: 20px;
+      margin-top: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    img {
+      width: 150px;
+      height: auto;
+      border-radius: 10px;
+    }
+    button {
+      background-color: #f4d03f;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #f1c40f;
+    }
+  </style>
+</head>
+<body>
+  <h1>🟨 API de Los Simpson 🟨</h1>
+  <p>Haz clic en el botón para obtener frase</p>
+  <button onclick="obtenerFrase()">Obtener Frase</button>
+  
+  <div id="resultado"></div>
+
+    <h3>NO SOY UN HOMBRE DE PLAGARIAS PERO SI ESTAS EN EL CIELO SALVAME SUPER MAN...!!</h3>
+  </div>
+
+  <script>
+    async function obtenerFrase() {
+      const url = "https://thesimpsonsquoteapi.glitch.me/quotes";
+      const respuesta = await fetch(url);
+      const data = await respuesta.json();
+      const frase = data[0];
+      document.getElementById("resultado").innerHTML = `
+        <h2>${frase.character}</h2>
+        <img src="${frase.image}" alt="${frase.character}">
+        <p><em>"${frase.quote}"</em></p>
+      `;
+    }
+  </script>
+</body>
+</html>
